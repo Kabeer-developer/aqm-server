@@ -8,7 +8,7 @@ const { generateSql } = require("./generate-sql");
 
 async function main() {
   for (const name of [
-    "MONGODB_URI", "MONGODB_DB", "OPENAI_API_KEY", "OPENAI_MODEL"
+    "MONGODB_URI", "MONGODB_DB", "OPENAI_MODEL"
   ]) {
     if (!process.env[name]) throw new Error(`Missing ${name}.`);
   }
@@ -20,16 +20,10 @@ async function main() {
     serverSelectionTimeoutMS: 10000
   });
   let db;
-  let openai;
   try {
     await client.connect();
     db = client.db(process.env.MONGODB_DB);
     await db.command({ ping: 1 });
-    openai = new OpenAI({
-      apiKey: process.env.OPENAI_API_KEY,
-      timeout: 90000,
-      maxRetries: 1
-    });
   } catch (error) {
     try {
       await client.close();
@@ -97,7 +91,7 @@ async function main() {
     }
   });
 
-  app.post("/api/ask", express.json({ limit: "64kb" }), async (req, res, next) => {
+  app.post("/api/ask", express.json({ limit: "256kb" }), async (req, res, next) => {
     if (inFlight >= 4) {
       res.setHeader("Retry-After", "10");
       return res.status(503).json({ error: "busy" });
@@ -105,6 +99,19 @@ async function main() {
     inFlight++;
     try {
       const input = validateInput(req.body);
+      const providerKey = req.get("X-OpenAI-API-Key") || "";
+      if (!/^sk-[A-Za-z0-9_-]{20,500}$/.test(providerKey)) {
+        return res.status(400).json({
+          request_id: req.requestId,
+          error: "invalid_request",
+          message: "A valid per-project OpenAI API key is required."
+        });
+      }
+      const openai = new OpenAI({
+        apiKey: providerKey,
+        timeout: 90000,
+        maxRetries: 1
+      });
       const retrieved = await retrieveContext(db, openai, input);
       if (retrieved.decision === "out_of_scope") {
         return res.json({
@@ -156,7 +163,7 @@ async function main() {
       message: error instanceof InputError
         ? error.message
         : badInput
-          ? "Invalid JSON or request body exceeds 64 KB."
+          ? "Invalid JSON or request body exceeds 256 KB."
           : "Request failed. Check server configuration, schema data, and provider access."
     });
   });

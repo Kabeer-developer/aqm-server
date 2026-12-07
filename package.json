@@ -1,20 +1,20 @@
 {
   "name": "aqm-retrieval-api",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "private": true,
+  "engines": {
+    "node": ">=20"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "scripts": {
+    "start": "node api.js",
+    "test": "node --test custom-fields.test.js",
+    "test:api": "node test-api.js"
+  },
   "dependencies": {
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "js-tiktoken": "^1.0.21",
-    "mongodb": "^7.10.0",
-    "openai": "^7.71.0"
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "js-tiktoken": "^1.0.17",
+    "mongodb": "^6.12.0",
+    "openai": "^4.77.0"
   }
 }

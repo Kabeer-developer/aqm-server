@@ -1,8 +1,8 @@
 require("dotenv").config({ quiet: true });
 
 async function main() {
-  if (!process.env.WORKFLOW_API_KEY) {
-    throw new Error("WORKFLOW_API_KEY is missing.");
+  if (!process.env.WORKFLOW_API_KEY || !process.env.OPENAI_API_KEY) {
+    throw new Error("WORKFLOW_API_KEY or OPENAI_API_KEY is missing.");
   }
   const question = process.argv.slice(2).join(" ").trim() ||
     "Show failed test runs with their test names";
@@ -12,9 +12,15 @@ async function main() {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.WORKFLOW_API_KEY}`
+        Authorization: `Bearer ${process.env.WORKFLOW_API_KEY}`,
+        "X-OpenAI-API-Key": process.env.OPENAI_API_KEY
       },
-      body: JSON.stringify({ question, history: [] }),
+      body: JSON.stringify({
+        question,
+        history: [],
+        custom_fields: [],
+        custom_fields_status: "available"
+      }),
       signal: AbortSignal.timeout(300000)
     }
   );
