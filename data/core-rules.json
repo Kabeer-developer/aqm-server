@@ -1,0 +1,346 @@
+{
+  "metadata": {
+    "title": "AQM SQL generation core rules",
+    "version": 2,
+    "status": "Updated to align with the consolidated reference-based schema; verify against the target AQM/ALM project before relying on project-specific details.",
+    "schema_reference_file": "AQM-schema-reference.json",
+    "purpose": "Guide safe, accurate, read-only SQL generation for AQM/ALM project reporting. These rules describe query behavior and common relationships; they do not replace the schema reference.",
+    "source_urls": {
+      "official_schema_index": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic27.html",
+      "official_reference_disclaimer": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic25.html",
+      "undocumented_table_guidance": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic3.html"
+    }
+  },
+  "rules": [
+    {
+      "id": "read-only",
+      "priority": "mandatory",
+      "rule": "Generate read-only SELECT queries only. Never generate INSERT, UPDATE, DELETE, MERGE, DDL, or stored-procedure calls that change data."
+    },
+    {
+      "id": "use-schema-reference",
+      "priority": "mandatory",
+      "rule": "Before using a table or column, look it up in AQM-schema-reference.json. Do not infer a column from a prefix, diagram label, or a remembered ALM version."
+    },
+    {
+      "id": "respect-provenance",
+      "priority": "mandatory",
+      "rule": "Treat the schema reference as a compilation of public documentation, supplied schema notes, and diagrams—not proof of the live project schema. Check each field's provenance and preserve conflicting claims."
+    },
+    {
+      "id": "unsupported-schema",
+      "priority": "mandatory",
+      "rule": "If a requested field is absent, grouped as a legacy field, diagram-only, undocumented, or disputed, do not silently use it. Explain the uncertainty and ask for the target-project schema or confirmation when it affects the answer."
+    },
+    {
+      "id": "sql-dialect",
+      "priority": "mandatory",
+      "rule": "Use the database dialect the user or AQM environment specifies. The public reference is SQL Server-oriented; do not assume the live project uses SQL Server or emit dialect-specific syntax without confirmation."
+    },
+    {
+      "id": "clarify-ambiguous-goal",
+      "priority": "high",
+      "rule": "If the requested metric, entity, status meaning, date range, or definition of 'current' is ambiguous and changes the result, ask for clarification rather than inventing a business rule."
+    },
+    {
+      "id": "explicit-columns",
+      "priority": "high",
+      "rule": "Select only the columns needed. Avoid SELECT *; use table aliases and qualify columns that could be ambiguous."
+    },
+    {
+      "id": "safe-user-values",
+      "priority": "high",
+      "rule": "Treat user-supplied values as data, not SQL. Use the application's parameter-binding mechanism when available; do not concatenate untrusted input into SQL."
+    },
+    {
+      "id": "avoid-unintended-duplication",
+      "priority": "high",
+      "rule": "Check join cardinality before aggregating. One test can have many instances, runs, steps, coverage rows, or links; aggregate at the intended grain or use EXISTS / a pre-aggregated subquery when appropriate."
+    },
+    {
+      "id": "no-unverified-status-values",
+      "priority": "high",
+      "rule": "Statuses, severities, priorities, and lookup values are project-configurable display strings. Do not assume example values or casing; inspect the project's values when exact filtering matters."
+    },
+    {
+      "id": "no-unverified-udf",
+      "priority": "high",
+      "rule": "A USER_nn or other custom field has no universal business meaning. Use it only when the project-specific SYSTEM_FIELD metadata or the user confirms its label and semantics."
+    },
+    {
+      "id": "no-internal-mirrors",
+      "priority": "mandatory",
+      "rule": "Do not use undocumented internal tables or BL_*, HIST_*, and VC_* mirror tables for ordinary reporting. OpenText identifies internal tables as unsupported for use; use documented primary tables unless a supported use is confirmed."
+    },
+    {
+      "id": "no-unverified-tree-paths",
+      "priority": "high",
+      "rule": "Prefer documented parent-ID relationships for hierarchy traversal. Use a path-prefix technique only when the exact path column, root encoding, and path semantics are verified for the target project."
+    },
+    {
+      "id": "large-text-and-date-handling",
+      "priority": "high",
+      "rule": "Check the live database type and dialect before applying text functions, comparisons, casts, or date/time arithmetic. A reference datatype or length may not match the live storage behavior."
+    },
+    {
+      "id": "state-query-grain",
+      "priority": "high",
+      "rule": "Distinguish design tests, planned test instances, and execution records. State which entity and time grain a result represents."
+    },
+    {
+      "id": "time-bounds",
+      "priority": "high",
+      "rule": "For time-based reporting, use the requested time zone and date-boundary convention. Do not assume separate date and time fields can be combined identically across database dialects."
+    },
+    {
+      "id": "bounded-output",
+      "priority": "normal",
+      "rule": "When a result could be large, apply a user-approved scope or a dialect-appropriate row limit and state what was limited. Do not silently truncate a result that is expected to be complete."
+    },
+    {
+      "id": "explain-query",
+      "priority": "normal",
+      "rule": "Briefly state the tables, key joins, filters, and any assumptions alongside the SQL. Call out unresolved schema or semantic uncertainty."
+    }
+  ],
+  "field_conventions": {
+    "prefixes_are_hints": {
+      "rule": "Column prefixes can help locate likely fields but do not establish table membership or guarantee a column exists. The schema reference is authoritative for this task.",
+      "examples": {
+        "BG_": "BUG",
+        "TS_": "TEST",
+        "TC_": "TESTCYCL",
+        "RN_": "RUN",
+        "ST_": "STEP",
+        "DS_": "DESSTEPS",
+        "CY_": "CYCLE",
+        "CF_": "CYCL_FOLD",
+        "RQ_": "REQ",
+        "RC_": "REQ_COVER",
+        "REL_": "RELEASES",
+        "RCYC_": "RELEASE_CYCLES",
+        "AL_": "ALL_LISTS",
+        "LS_": "LISTS",
+        "US_": "USERS"
+      }
+    },
+    "user_identity": {
+      "rule": "Where the schema and project semantics confirm username fields, match them to USERS.US_USERNAME. Do not assume every person-related field uses the same representation."
+    },
+    "lookup_values": {
+      "rule": "Resolve lookup-list values from the project when necessary; do not hardcode example status, severity, priority, or other list values as universal."
+    },
+    "large_text": {
+      "rule": "Descriptions and comments may contain large text or markup. Use dialect- and live-type-appropriate operations; avoid equality comparisons or conversion assumptions without checking."
+    },
+    "user_defined_fields": {
+      "rule": "Custom-field labels and meanings are project-specific. SYSTEM_FIELD contains metadata, but bit-mask columns in that table are permission settings—not ordinary foreign keys."
+    },
+    "date_and_time": {
+      "rule": "Some records store date and time separately. Select and filter using the actual fields and the database dialect, and make time-zone assumptions explicit."
+    }
+  },
+  "query_workflows": {
+    "test_execution_reporting": {
+      "grain": "Choose design test, test instance, run, or run step according to the requested report.",
+      "current_status": "For the latest status associated with a test instance, TESTCYCL.TC_STATUS may represent its last run; confirm the target project's behavior and use the run history when the user asks for historical results.",
+      "history": "RUN contains run records. Do not join all runs and steps before counting tests unless the requested metric is at that detail level.",
+      "common_chain": [
+        "CYCL_FOLD.CF_ITEM_ID -> CYCLE.CY_FOLDER_ID",
+        "CYCLE.CY_CYCLE_ID -> TESTCYCL.TC_CYCLE_ID",
+        "TEST.TS_TEST_ID -> TESTCYCL.TC_TEST_ID",
+        "TESTCYCL.TC_TESTCYCL_ID -> RUN.RN_TESTCYCL_ID",
+        "RUN.RN_RUN_ID -> STEP.ST_RUN_ID",
+        "DESSTEPS.DS_ID -> STEP.ST_DESSTEP_ID"
+      ],
+      "notes": [
+        "RUN also contains test and cycle identifiers; avoid adding redundant joins that change row counts.",
+        "A test can have multiple instances and runs. State the aggregation grain."
+      ]
+    },
+    "requirements_and_coverage": {
+      "common_chain": [
+        "REQ.RQ_REQ_ID -> REQ_COVER.RC_REQ_ID",
+        "REQ_COVER.RC_ENTITY_ID -> the entity selected by RC_ENTITY_TYPE",
+        "For test coverage only: join RC_ENTITY_ID to TEST.TS_TEST_ID when RC_ENTITY_TYPE = 'TEST'.",
+        "For configuration-level coverage, follow the documented relationship from CONFIGURATION_COVERAGE to REQ_COVER and TEST_CONFIGS."
+      ],
+      "notes": [
+        "REQ_COVER is polymorphic: never join RC_ENTITY_ID to TEST without the matching entity-type condition.",
+        "Do not assume the old core-rule field list for REQ_COVER is complete or current; inspect its columns and provenance in the schema reference.",
+        "Requirement coverage and execution status are different concepts; select the status field that matches the question."
+      ]
+    },
+    "defects_and_links": {
+      "common_links": [
+        "BUG.BG_SUBJECT -> ALL_LISTS.AL_ITEM_ID for the defect's subject folder, when supported by the target schema.",
+        "LINK.LN_BUG_ID -> BUG.BG_BUG_ID for defect links.",
+        "LINK.LN_ENTITY_ID is polymorphic; use LN_ENTITY_TYPE to determine the target entity and its key."
+      ],
+      "release_fields": [
+        "BUG.BG_DETECTED_IN_REL and BUG.BG_TARGET_REL reference RELEASES.REL_ID in the supplied reference.",
+        "BUG.BG_DETECTED_IN_RCYC and BUG.BG_TARGET_RCYC reference RELEASE_CYCLES.RCYC_ID in the supplied reference."
+      ],
+      "notes": [
+        "Do not assume legacy bug-reference columns are the supported way to join defects to tests, runs, or other entities; use LINK when the target schema confirms it.",
+        "A LINK row can refer to multiple entity types. Filter or branch on LN_ENTITY_TYPE before joining."
+      ]
+    },
+    "releases_and_cycles": {
+      "reference_fields": {
+        "RELEASES.REL_PARENT_ID": "RELEASE_FOLDERS.RF_ID",
+        "RELEASE_CYCLES.RCYC_PARENT_ID": "RELEASES.REL_ID",
+        "RELEASE_FOLDERS.RF_PARENT_ID": "RELEASE_FOLDERS.RF_ID"
+      },
+      "notes": [
+        "These names follow the consolidated schema reference and differ from the earlier core-rules field names.",
+        "Confirm these links against the target project before relying on them because the supplied sources have conflicting release-field claims.",
+        "Do not use REL_FATHER_ID or RCYC_ASSIGN_REL unless independently confirmed in the target project."
+      ]
+    },
+    "users_and_permissions": {
+      "username_join": "Join a confirmed username column to USERS.US_USERNAME.",
+      "group_masks": "USERS.US_GROUP and permission fields such as SYSTEM_FIELD.SF_GRANT_MODIFY are bit masks. Do not compare the mask directly to a GROUPS.GR_GROUP_ID value as an ordinary equality join.",
+      "notes": [
+        "Group membership interpretation may require the project's bit-mask convention.",
+        "Do not select password or other sensitive account fields for reporting unless explicitly necessary and authorized."
+      ]
+    },
+    "folders_and_lookup_lists": {
+      "test_plan_folder": "TEST.TS_SUBJECT -> ALL_LISTS.AL_ITEM_ID, when confirmed in the target schema.",
+      "lookup_list_values": "LISTS is the lookup-list tree; resolve a list's values using its parent-child relationship only after confirming the relevant list name and project-specific structure.",
+      "notes": [
+        "ALL_LISTS and LISTS serve different roles; do not substitute one for the other.",
+        "Tree roots, path formats, and null or sentinel parent IDs may vary; verify before recursive or subtree queries."
+      ]
+    }
+  },
+  "relationship_rules": [
+    {
+      "id": "test-to-design-steps",
+      "from": "TEST.TS_TEST_ID",
+      "to": "DESSTEPS.DS_TEST_ID",
+      "condition": null,
+      "source": "consolidated schema reference"
+    },
+    {
+      "id": "test-to-instances",
+      "from": "TEST.TS_TEST_ID",
+      "to": "TESTCYCL.TC_TEST_ID",
+      "condition": null,
+      "source": "consolidated schema reference"
+    },
+    {
+      "id": "testset-to-instances",
+      "from": "CYCLE.CY_CYCLE_ID",
+      "to": "TESTCYCL.TC_CYCLE_ID",
+      "condition": null,
+      "source": "consolidated schema reference"
+    },
+    {
+      "id": "instance-to-runs",
+      "from": "TESTCYCL.TC_TESTCYCL_ID",
+      "to": "RUN.RN_TESTCYCL_ID",
+      "condition": null,
+      "source": "consolidated schema reference"
+    },
+    {
+      "id": "run-to-steps",
+      "from": "RUN.RN_RUN_ID",
+      "to": "STEP.ST_RUN_ID",
+      "condition": null,
+      "source": "consolidated schema reference"
+    },
+    {
+      "id": "requirement-to-coverage",
+      "from": "REQ.RQ_REQ_ID",
+      "to": "REQ_COVER.RC_REQ_ID",
+      "condition": null,
+      "source": "consolidated schema reference"
+    },
+    {
+      "id": "coverage-to-test",
+      "from": "REQ_COVER.RC_ENTITY_ID",
+      "to": "TEST.TS_TEST_ID",
+      "condition": "Only when REQ_COVER.RC_ENTITY_TYPE = 'TEST'.",
+      "source": "consolidated schema reference and requirement diagram"
+    },
+    {
+      "id": "defect-to-linked-entity",
+      "from": "LINK.LN_ENTITY_ID",
+      "to": "Primary key of the entity selected by LINK.LN_ENTITY_TYPE",
+      "condition": "Polymorphic target; never join without handling LN_ENTITY_TYPE.",
+      "source": "consolidated schema reference and bug diagram"
+    },
+    {
+      "id": "release-cycle-parent",
+      "from": "RELEASE_CYCLES.RCYC_PARENT_ID",
+      "to": "RELEASES.REL_ID",
+      "condition": "Reference-based relationship; verify against the target project because supplied sources conflict.",
+      "source": "consolidated schema reference"
+    },
+    {
+      "id": "release-folder-parent",
+      "from": "RELEASES.REL_PARENT_ID",
+      "to": "RELEASE_FOLDERS.RF_ID",
+      "condition": "Reference-based relationship; verify against the target project because supplied sources conflict.",
+      "source": "consolidated schema reference"
+    },
+    {
+      "id": "username",
+      "from": "Project username field",
+      "to": "USERS.US_USERNAME",
+      "condition": "Use only for fields confirmed to store a username.",
+      "source": "consolidated schema reference and supplied diagrams"
+    }
+  ],
+  "do_not_assume": [
+    "A public reference column, type, or join is present unchanged in the live project.",
+    "A prefix proves a column belongs to a particular table.",
+    "A status or list value is universal across projects.",
+    "Every USER_nn field has the same business meaning or exists on every table.",
+    "A polymorphic identifier has one fixed target table.",
+    "A bit mask can be joined to a group ID with ordinary equality.",
+    "The latest test-instance status answers a question about full execution history.",
+    "Tree roots or path encodings have a fixed value across versions or projects.",
+    "Undocumented extension tables or internal mirror tables are safe reporting sources.",
+    "The earlier release join names REL_FATHER_ID and RCYC_ASSIGN_REL are correct for the current schema."
+  ],
+  "known_source_conflicts": [
+    {
+      "topic": "Release and cycle parent field names",
+      "current_reference_claim": "RELEASES.REL_PARENT_ID points to RELEASE_FOLDERS.RF_ID; RELEASE_CYCLES.RCYC_PARENT_ID points to RELEASES.REL_ID.",
+      "earlier_core_rules_claim": "REL_FATHER_ID and RCYC_ASSIGN_REL.",
+      "handling": "Prefer the consolidated reference for a draft query, but flag the conflict and verify the live project before execution."
+    },
+    {
+      "topic": "Asset repository owner-type label",
+      "claims": [
+        "The table box and schema reference use ARI_OWNER_TYPE.",
+        "The image caption appears to say ASR_OWNER_TYPE."
+      ],
+      "handling": "Use neither spelling unless the actual table definition confirms it."
+    },
+    {
+      "topic": "Linked-template project item and lookup-list target",
+      "claims": [
+        "The table reference uses LTI_PROJECT_ITEM_ID and maps LOOKUP_LISTS to LISTS.LS_ID.",
+        "The diagram shows LTI_PRODUCT_ITEM_ID and ALL_LISTS.AL_ITEM_ID."
+      ],
+      "handling": "Treat the diagram relationships as disputed; verify the target project and category discriminator before joining."
+    },
+    {
+      "topic": "Requirement coverage legacy fields",
+      "claims": [
+        "The earlier core rules mention RC_STATUS and RC_TEST_ID.",
+        "The current reference does not list these among documented REQ_COVER columns; the diagram uses RC_ENTITY_ID with RC_ENTITY_TYPE."
+      ],
+      "handling": "Do not use the legacy fields without checking the actual project."
+    },
+    {
+      "topic": "Undocumented and customized schema",
+      "claim": "Extensions may add fields and tables; some internal and mirror tables are undocumented.",
+      "handling": "Use the target project's supported schema and avoid unsupported internal objects."
+    }
+  ]
+}

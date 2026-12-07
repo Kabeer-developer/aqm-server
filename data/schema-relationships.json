@@ -1,0 +1,1761 @@
+{
+  "metadata": {
+    "version": 1,
+    "title": "AQM relationship evidence",
+    "source": "Consolidated AQM-schema-reference.json supplied earlier",
+    "policy": "Evidence only, not a list of verified foreign keys or executable equality joins. Preserve all conditions and caveats. Verify against the target project."
+  },
+  "diagrams": {
+    "alert": {
+      "title": "Alert",
+      "tables_shown": [
+        "ALERT",
+        "USERS",
+        "RULES"
+      ],
+      "caveat": null
+    },
+    "assets": {
+      "title": "Assets",
+      "tables_shown": [
+        "ASSET_RELATIONS",
+        "ASSET_REPOSITORY_ITEMS",
+        "USER_ASSETS",
+        "generic owner or related table"
+      ],
+      "caveat": "The full image caption says ASSET_REPOSITORY_ITEMS.ASR_OWNER_TYPE, while its table box displays ARI_OWNER_TYPE. Verify against original documentation."
+    },
+    "audit": {
+      "title": "Audit",
+      "tables_shown": [
+        "AUDIT_LOG",
+        "AUDIT_PROPERTIES",
+        "SYSTEM_FIELD",
+        "ALL_LISTS"
+      ],
+      "caveat": null
+    },
+    "baselines": {
+      "title": "Baselines",
+      "tables_shown": [
+        "LIBRARY_USED_BY",
+        "BASELINE_ROOTS",
+        "LIBRARY_PARTS_DEFS",
+        "LIBRARY_MAPPINGS",
+        "BASELINES",
+        "LIBRARIES",
+        "LIBRARY_FOLDER"
+      ],
+      "caveat": "Some intersecting connector paths require careful review against table documentation."
+    },
+    "bug": {
+      "title": "Bug",
+      "tables_shown": [
+        "LINK",
+        "BUG",
+        "ALL_LISTS",
+        "RELEASES",
+        "RELEASE_CYCLES",
+        "generic linked entity"
+      ],
+      "caveat": null
+    },
+    "bpm": {
+      "title": "Business Process Modeling",
+      "tables_shown": [
+        "BPM_GRAPH_RESULTS",
+        "BPM_LINKS",
+        "REQ",
+        "BPM_ELEMENTS",
+        "BPM_MODELS",
+        "BPM_ELEMENT_TYPES",
+        "BPM_MODEL_FOLDERS",
+        "ASSET_RELATIONS",
+        "BPM_PATHS"
+      ],
+      "caveat": "Full replacement image provided; connector interpretations remain preliminary."
+    },
+    "components": {
+      "title": "Components",
+      "tables_shown": [
+        "RUNTIME_PARAM",
+        "TEST",
+        "BP_PARAM",
+        "FRAMEWORK_PARAM",
+        "BP_ITER_PARAM",
+        "BP_ITERATION",
+        "BPTEST_TO_COMPONENTS",
+        "COMPONENT",
+        "FACETS",
+        "COMPONENT_FOLDER",
+        "COMPONENT_STEP",
+        "COMPONENT_STEP_PARAMS",
+        "BP_STEP_PARAM",
+        "RUN",
+        "STEP"
+      ],
+      "caveat": "Some intersecting connector paths require careful review against table documentation."
+    },
+    "hosts": {
+      "title": "Hosts",
+      "tables_shown": [
+        "HOSTS",
+        "HOST_IN_GROUP",
+        "HOST_GROUP"
+      ],
+      "caveat": null
+    },
+    "linked-template": {
+      "title": "Linked template items",
+      "tables_shown": [
+        "LINKED_TEMPLATE_ITEMS",
+        "GROUPS",
+        "SYSTEM_FIELD",
+        "REQ_TYPE",
+        "ALL_LISTS"
+      ],
+      "caveat": "No diagram title or discriminator for the generic linked entity is visible."
+    },
+    "releases": {
+      "title": "Releases",
+      "tables_shown": [
+        "BUG",
+        "RELEASES",
+        "RELEASE_CYCLES",
+        "RELEASE_FOLDERS",
+        "REQ",
+        "REQ_CYCLES",
+        "REQ_RELEASES"
+      ],
+      "caveat": null
+    },
+    "req": {
+      "title": "Req",
+      "tables_shown": [
+        "TEST",
+        "TEST_CONFIGS",
+        "REQ_COVER",
+        "CONFIGURATION_COVERAGE",
+        "REQ_RELEASES",
+        "REQ",
+        "REQ_TRACE",
+        "REQ_CYCLES",
+        "RELEASES",
+        "REQ_TYPE",
+        "RELEASE_CYCLES",
+        "REQ_TYPE_HIER_RULES",
+        "REQ_TYPE_FIELD",
+        "AUDIT_LOG"
+      ],
+      "caveat": null
+    },
+    "rbt": {
+      "title": "RBT",
+      "tables_shown": [
+        "RBT_CUSTOMIZATION_QUESTIONS",
+        "RBT_CUSTOMIZATION_ANSWERS"
+      ],
+      "caveat": null
+    },
+    "test": {
+      "title": "Test",
+      "tables_shown": [
+        "DESSTEPS",
+        "STEP_PARAMS",
+        "TESTCYCL",
+        "VER_CTRL",
+        "TEST",
+        "RUN",
+        "RUNTIME_PARAM",
+        "ALL_LISTS",
+        "TEST_PARAMS",
+        "TEST_CONFIGS",
+        "BPTEST_TO_COMPONENTS",
+        "AUDIT_LOG",
+        "COMPONENT"
+      ],
+      "caveat": "Several connectors are conditional or intersect and need table documentation for interpretation."
+    },
+    "test-config": {
+      "title": "Test Configurations",
+      "tables_shown": [
+        "TEST",
+        "TEST_CONFIGS",
+        "ASSET_RELATIONS",
+        "STEP_PARAMS",
+        "TESTCYCL",
+        "RUN",
+        "RESOURCES",
+        "CONFIGURATION_COVERAGE"
+      ],
+      "caveat": "Data-state and entity-type conditions accompany some connections."
+    },
+    "testcycle-run": {
+      "title": "TestCycle and Run",
+      "tables_shown": [
+        "TEST",
+        "TEST_PARAMS",
+        "STEP",
+        "DESSTEPS",
+        "TESTCYCL",
+        "RUN",
+        "TEST_CONFIGS",
+        "RUN_ITERATIONS",
+        "CYCL_FOLD",
+        "RELEASE_CYCLES",
+        "RELEASES",
+        "BASELINES",
+        "CYCLE"
+      ],
+      "caveat": "Some intersecting connector paths require careful review against table documentation."
+    },
+    "users": {
+      "title": "Users",
+      "tables_shown": [
+        "GROUPS",
+        "TRAN_RULES",
+        "SYSTEM_FIELD",
+        "USERS",
+        "MODULES",
+        "MAILCOND",
+        "TABLES",
+        "ALL_LISTS"
+      ],
+      "caveat": "The graphic marks US_GROUP and other permission values as bit masks; GR_GROUP_ID is single-bit binary."
+    }
+  },
+  "source_conflicts": [
+    {
+      "id": "release-parent",
+      "topic": "Release folder parent",
+      "evidence": "Releases diagram and schema-reference list RELEASES.REL_PARENT_ID; existing core rules list REL_FATHER_ID.",
+      "status": "Unresolved; verify documentation version and target project before changing."
+    },
+    {
+      "id": "cycle-parent",
+      "topic": "Release cycle parent",
+      "evidence": "Releases diagram and schema-reference list RELEASE_CYCLES.RCYC_PARENT_ID referencing RELEASES.REL_ID; existing core rules list RCYC_ASSIGN_REL.",
+      "status": "Unresolved; verify documentation version and target project before changing."
+    },
+    {
+      "id": "asset-caption",
+      "topic": "Asset owner-type label",
+      "evidence": "The full Assets diagram caption says ASSET_REPOSITORY_ITEMS.ASR_OWNER_TYPE, while the table box and schema-reference use ARI_OWNER_TYPE.",
+      "status": "Unresolved; check original documentation before changing."
+    },
+    {
+      "id": "homepage-title",
+      "topic": "Homepage settings page identity",
+      "evidence": "The legacy link homepage-settings.html displays td.HOMEPAGE_SETTINGS in the page heading but td.HOST_GROUP in the HTML title metadata.",
+      "status": "Unresolved; retain both pieces of provenance and verify before treating page details as authoritative."
+    },
+    {
+      "id": "library-used-by-label",
+      "topic": "Library used-by field name",
+      "evidence": "The Baselines image appears to spell the field LIBUSED_USED_BY_LIB_ID, whereas the linked LIBRARY_USED_BY table reference spells it LIBUSD_USED_BY_LIB_ID.",
+      "status": "Unresolved; verify the diagram label and target project before choosing."
+    },
+    {
+      "id": "template-project-field",
+      "topic": "Template project item field name",
+      "evidence": "The linked-template diagram labels the field LTI_PRODUCT_ITEM_ID, whereas the linked table reference specifies LTI_PROJECT_ITEM_ID.",
+      "status": "Unresolved; verify the target project."
+    },
+    {
+      "id": "template-list-target",
+      "topic": "Template lookup list target",
+      "evidence": "The linked-template diagram depicts ALL_LISTS.AL_ITEM_ID; the table reference maps LOOKUP_LISTS to LISTS.LS_ID.",
+      "status": "Unresolved; do not assume these targets are interchangeable."
+    },
+    {
+      "id": "homepage-nullability",
+      "topic": "Homepage settings nullability",
+      "evidence": "The existing schema notes say HSET_CATEGORY and HSET_NAME allow nulls; the current reference marks both as non-null.",
+      "status": "Unresolved; preserve both claims and verify the target project."
+    },
+    {
+      "id": "actions-index-uniqueness",
+      "topic": "ACTIONS index uniqueness",
+      "evidence": "The existing schema notes call AC_ENTITY_AND_OPERATION_IDX non-unique; the table and linked index references mark it unique.",
+      "status": "Unresolved; preserve both claims and verify the target project."
+    },
+    {
+      "id": "req-cover-old-fields",
+      "topic": "Requirement coverage legacy fields",
+      "evidence": "The existing schema lists REQ_COVER.RC_TEST_ID and RC_STATUS, but the current table reference does not list them; the supplied diagram uses RC_ENTITY_ID.",
+      "status": "Unresolved; verify the target project and version."
+    },
+    {
+      "id": "req-audit-legacy",
+      "topic": "Requirement audit connector",
+      "evidence": "The Req diagram links AUDIT_LOG.AU_FATHER_ID to REQ.RQ_REQ_ID, while the reference marks AU_FATHER_ID as retained for backward compatibility.",
+      "status": "Do not assume the diagram depicts an active join; verify actual audit semantics."
+    }
+  ],
+  "relationships": [
+    {
+      "_id": "2e51381114985d0da5117b572f025f8faf15ccc6d22f279602399a156dcb1275",
+      "from": "ALERT.AT_USER",
+      "to": "USERS.US_USERNAME",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "alert"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "fb5e8d9474740f5181c077d068a9b8a929a61358dd0291eac8f40d5c552a6b59",
+      "from": "ALL_LISTS.AL_FATHER_ID",
+      "to": "ALL_LISTS.AL_ITEM_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "41ae008d0610093beffb279e1e526156b4e61539aca862a27e982d1307d5808c",
+      "from": "ASSET_RELATIONS.ASR_OWNER_ID",
+      "to": "Primary key of type-selected owner table",
+      "condition_or_caveat": "Owner type comes from ASR_OWNER_TYPE; target is polymorphic.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "assets"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "32449f625dc92e58bc23cef7cc022f806de034cce69e56bf85e28bb54143a880",
+      "from": "ASSET_RELATIONS.ASR_RELATED_ID",
+      "to": "Primary key of type-selected related table",
+      "condition_or_caveat": "Related type comes from ASR_RELATED_TYPE; target is polymorphic.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "assets"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "872c0bc7bec43154bc1ddc2276c576103ad185d93bdd26d8bfce464724122438",
+      "from": "ASSET_RELATIONS.ASR_RELATED_ID",
+      "to": "REQ.RQ_REQ_ID",
+      "condition_or_caveat": "When ASR_RELATED_TYPE = REQ.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bpm"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "35f128850a11d50a7b120a1fa0cfb9959c4f40b839f5c9a73a0a72efefda88df",
+      "from": "ASSET_RELATIONS.ASR_RELATED_ID",
+      "to": "RESOURCES.RSC_ID",
+      "condition_or_caveat": "Diagram labels ASR_RELATED_TYPE = RESOURCES and ASR_THE_DATA = Y.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test-config"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "85880732a43bcff8fb029fec591d932aa6beb254e67bdb4bea9f7c09ee246a29",
+      "from": "ASSET_RELATIONS.ASR_OWNER_ID",
+      "to": "TEST_CONFIGS.TSC_ID",
+      "condition_or_caveat": "Diagram labels ASR_OWNER_TYPE = TEST_CONFIG and TSC_DATA_STATE = 2.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test-config"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "cc100e107c903bc1662cdf9ef96d2405906b67764f92d183367cf6ca81470096",
+      "from": "ASSET_RELATIONS.ASR_OWNER_ID",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": "Diagram labels ASR_OWNER_TYPE = TEST and TSC_DATA_STATE = 1.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test-config"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "69d841f12cfafabb9dc7bcaf555f42ff7731ef01ddfbfe66cb616852964ab075",
+      "from": "ASSET_REPOSITORY_ITEMS.ARI_OWNER_ID",
+      "to": "Primary key of type-selected owner table",
+      "condition_or_caveat": "Owner type comes from ARI_OWNER_TYPE; target is polymorphic.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "assets"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "b0f59e97bf36756b69503b7116e3fcbf5787e476042d1cdc71636bf506c38f00",
+      "from": "AUDIT_LOG.AU_FATHER_ID",
+      "to": "REQ.RQ_REQ_ID",
+      "condition_or_caveat": "Diagram connector only. The reference marks AU_FATHER_ID as a backward-compatibility field; do not rely on this as an active audit join without project-specific verification.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "req"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "9eedded6390e31778675420569891b2b28ebc02a8ac97dfd1766e7b7123f32f3",
+      "from": "AUDIT_PROPERTIES.AP_ACTION_ID",
+      "to": "AUDIT_LOG.AU_ACTION_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "audit"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "49b411f2bf7916928d377874f03dbeb429d962be95922abb5abac1f4da658055",
+      "from": "AUDIT_PROPERTIES.AP_PROPERTY_NAME",
+      "to": "SYSTEM_FIELD.SF_USER_LABEL",
+      "condition_or_caveat": "Diagram connection; semantic or constraint details need verification.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "audit"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "20193e9d623823ddcba8008ae4171a64b308474e73dd553e99fda803c240a1d3",
+      "from": "BASELINES.BL_LIB_ID",
+      "to": "LIBRARIES.LIB_ID",
+      "condition_or_caveat": "Also described in the linked table reference.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "baselines"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "99d15340917cfae6109dd612a95480ac29c67a44d70e5a0b743326278eca65c8",
+      "from": "BASELINE_ROOTS.BLR_BL_ID",
+      "to": "BASELINES.BL_ID",
+      "condition_or_caveat": "The reference describes BLR_BL_ID as the baseline ID; the diagram connector endpoint is visually ambiguous.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "baselines"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "98d9d1a6735f45acc4991a830d0453c0beb9fde0eac124de9af0c9339f45d0c0",
+      "from": "BPM_ELEMENTS.BPME_ELEMENT_TYPE_ID",
+      "to": "BPM_ELEMENT_TYPES.BPMET_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bpm"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "648079fa20a5e53cebf383cddfba5343ebfef47ad6131ba57cb03c1e8054374a",
+      "from": "BPM_ELEMENTS.BPME_PARENT_ID",
+      "to": "BPM_MODELS.BPMM_ID",
+      "condition_or_caveat": "Also described in the linked table reference.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bpm"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "a072734337446cda095e3e43fc60657535970b563eaace3f54a759c98a9a98be",
+      "from": "BPM_LINKS.BPML_FROM_REQ_ID",
+      "to": "REQ.RQ_REQ_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bpm"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "785f1db26d192e028f6a3b7af17534032539ac9c9780a1300edd21b61c154b89",
+      "from": "BPM_LINKS.BPML_TO_REQ_ID",
+      "to": "REQ.RQ_REQ_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bpm"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "485258f274d3d0addf5ae2a5bff43bc059c21e456674fd5d081c0f49be89b27c",
+      "from": "BPM_MODELS.BPMM_PARENT_ID",
+      "to": "BPM_MODEL_FOLDERS.BPMF_ID",
+      "condition_or_caveat": "Diagram indicates model parent folder; verify the target project.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bpm"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "f6e28cf59db630fdf502ab2713823f39fe1233f96e9c45e76b2f90631f08cd3d",
+      "from": "BPM_PATHS.BPMP_PARENT_ID",
+      "to": "BPM_MODELS.BPMM_ID",
+      "condition_or_caveat": "Also described in the supplied existing schema.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bpm"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "fb173f371c6a283e408e196cee4b9cf8f1e9e4443594b0c76a809f6365520188",
+      "from": "BPTEST_TO_COMPONENTS.BC_BPT_ID",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "components"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "1456174d4b5f829d391c071f2450a39381aebde47e57dee151187370ec7d40c9",
+      "from": "BPTEST_TO_COMPONENTS.BC_CO_ID",
+      "to": "COMPONENT.CO_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "components"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "3393f8b6196ea3fad820bf43ca1ba119e9e922fd08e5658deeb06a337a345e05",
+      "from": "BP_ITER_PARAM.BPIP_BPI_ID",
+      "to": "BP_ITERATION.BPI_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "components"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "a16b5f7afa41d399a20d01b6018ad25bff5415ad005dde2e63ff941f022cfaf5",
+      "from": "BP_ITER_PARAM.BPIP_BPP_ID",
+      "to": "BP_PARAM.BPP_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "components"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "5c2302e784090a19ddcbf00d61d2146e2c1e7eed30b79e10771f96df631eaaea",
+      "from": "BP_PARAM.BPP_PARAM_ID",
+      "to": "FRAMEWORK_PARAM.FP_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "components"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "40311f675b70544ee1696d5db94abe8d598f628fb51f0308d37955c32981a65e",
+      "from": "BP_STEP_PARAM.BPSP_RUN_ID",
+      "to": "RUN.RN_RUN_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "components"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "2b5bbf6434fcfb0b517bc1870c89d1efdd252420a21ff739cd0bd6eecd64d6f6",
+      "from": "BP_STEP_PARAM.BPSP_STEP_ID",
+      "to": "STEP.ST_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "components"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "14b1a81ce2b9903f36dabdb987551e553821bf3eb55e6b002cfe204a9bf67726",
+      "from": "BUG.BG_SUBJECT",
+      "to": "ALL_LISTS.AL_ITEM_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bug"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "e6d6455e4082f151156c9a2ea81ef70bf53d98309777412501eb2cb3742705fa",
+      "from": "BUG.BG_TARGET_REL",
+      "to": "RELEASES.REL_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bug"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "4df86060750be587ee59fad0825d7a14ae4f4b51b7154ecd3383efdeb58aad23",
+      "from": "BUG.BG_DETECTED_IN_REL",
+      "to": "RELEASES.REL_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bug"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "eb084ec8eb21301088e28f5d864bf43fc13c98c15f0f2b6e2a33fb1986d4b3da",
+      "from": "BUG.BG_TARGET_RCYC",
+      "to": "RELEASE_CYCLES.RCYC_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bug"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "9e767ecd004817785966042675a4a4020822609cbd9dece3fb8c143a2fe88863",
+      "from": "BUG.BG_DETECTED_IN_RCYC",
+      "to": "RELEASE_CYCLES.RCYC_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bug"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "5eeceff7a58f3e8e16744b5e54632661b169509dd3802b6e6608423582394be7",
+      "from": "COMPONENT.CO_FOLDER_ID",
+      "to": "COMPONENT_FOLDER.FC_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "components"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "1b0ebf0296ea8cf01d80089c3b9727d531bac202abcf4b143fad00cf05226a08",
+      "from": "COMPONENT.CO_BPTA_FLOW_TEST_ID",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": "The reference describes this as the test associated with a flow component.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "e31b1c1d73e6cc285e6e564f57de262ad7435bf2769f489798f2bea39ce99fa6",
+      "from": "COMPONENT_STEP.CS_COMPONENT_ID",
+      "to": "COMPONENT.CO_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "components"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "2bcb466c0ad4a103c58c48899b4455a992c2dd5f294dd1250caae0c98b0156dd",
+      "from": "COMPONENT_STEP_PARAMS.CSP_STEP_ID",
+      "to": "COMPONENT_STEP.CS_STEP_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "components"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "16bdabc8c9c1df3e0f8b5e847cc5744976d658f0b24b1fbb4185650874cf9255",
+      "from": "CONFIGURATION_COVERAGE.CNC_CONFIGURATION_ID",
+      "to": "TEST_CONFIGS.TSC_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "req"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "efb672eb37794b0c197a7b6b50d20b922c3cba32735ee102311ecb3619cb7b3d",
+      "from": "CONFIGURATION_COVERAGE.CNC_REQ_COVER_ID",
+      "to": "REQ_COVER.RC_ITEM_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "req"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "464ba273fd94b43c3ecf2a260198084db0a600a4249e345f4e1e1dd24186a5d6",
+      "from": "CYCLE.CY_FOLDER_ID",
+      "to": "CYCL_FOLD.CF_ITEM_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "fe4a62b31bef9adfb8c2d48fe1781ded03f3b79d39f47c1df35495bada9654c4",
+      "from": "CYCLE.CY_ASSIGN_RCYC",
+      "to": "RELEASE_CYCLES.RCYC_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "093cc37cd6062f59320adc85f63634c025424825ed1d96af1f61224f459d0174",
+      "from": "CYCLE.CY_PINNED_BASELINE",
+      "to": "BASELINES.BL_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "70f4a9e04d66e34bc3409f90e1070e90de7893ee9c7d972e42f56a696f00c880",
+      "from": "DESSTEPS.DS_TEST_ID",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "a44bdc208e94a38d372d4b59ff6456d85cc6cf2f56b971349b274cb25a89771a",
+      "from": "FACETS.FCT_COMPONENT_ID",
+      "to": "COMPONENT.CO_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "components"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "b15750c6109785b0c815952bb67f057faaf676a35267f02d33003b95d773b017",
+      "from": "FRAMEWORK_PARAM.FP_COMPONENT_ID",
+      "to": "COMPONENT.CO_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "components"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "82950edc19f78703771639fbec36c13c1dc9a2f8c07aec7e91bdf061299651cf",
+      "from": "HOST_IN_GROUP.HG_HOST_ID",
+      "to": "HOSTS.HO_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "hosts"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "f71287015d09832ab72e354a87af6e0bf326b5528892f03c627ac9d4626cd38d",
+      "from": "HOST_IN_GROUP.HG_GROUP_ID",
+      "to": "HOST_GROUP.GH_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "hosts"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "f678e5d6bbad116d8c36f99c767866ad3b7278074692417b9dcff4ba19865f5c",
+      "from": "LIBRARIES.LIB_CFR_BASELINE_ID",
+      "to": "BASELINES.BL_ID",
+      "condition_or_caveat": "Also described in the linked table reference.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "baselines"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "a895614351ce4ed8a885831c2facbf8689532ce666d385aee08fea19acbb74e5",
+      "from": "LIBRARIES.LIB_LAST_SYNC_TO_BASELINE_ID",
+      "to": "BASELINES.BL_ID",
+      "condition_or_caveat": "Also described in the linked table reference.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "baselines"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "c22730766286012d76eb6ca1600b0e6f8529ac84d554e6c0461583b18f94063e",
+      "from": "LIBRARIES.LIB_PARENT_ID",
+      "to": "LIBRARY_FOLDER.LIBFOL_ID",
+      "condition_or_caveat": "LIBRARY_FOLDER is shown in the supplied image but not listed in the supplied schema or the official schema index; confirm against the project.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "baselines"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "63e7244ec7f6e49c5486eabd2f9e76a2eb0a227d7c0fe6a1b042c4e3099c27c7",
+      "from": "LIBRARY_MAPPINGS.LMP_LIBRARY_ID",
+      "to": "LIBRARIES.LIB_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "baselines"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "45572adfee7e02178d9cfeece387e9231070184d028a2e74c7d2215ff75c67c5",
+      "from": "LIBRARY_PARTS_DEFS.LIBPRT_LIB_ID",
+      "to": "LIBRARIES.LIB_ID",
+      "condition_or_caveat": "The reference describes LIBPRT_LIB_ID as the library ID; the diagram connector endpoint is visually ambiguous.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "baselines"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "d7148c48a8ab2010b4470475fb4caf5e7845b42e1bac7f400108002f4f7acf09",
+      "from": "LIBRARY_USED_BY.LIBUSD_LIB_ID",
+      "to": "LIBRARIES.LIB_ID",
+      "condition_or_caveat": "Also described in the linked table reference.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "baselines"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "05b1733433125b7ad38406f6acdb28be7c539204bbdd5867b20e8b477f17628a",
+      "from": "LIBRARY_USED_BY.LIBUSD_CFR_BASELINE_ID",
+      "to": "BASELINES.BL_ID",
+      "condition_or_caveat": "Also described in the linked table reference.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "baselines"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "5d963027bb98791674efcbb24d1925e85ddd9a398e7db1415aa7448ba3934bd7",
+      "from": "LIBRARY_USED_BY.LIBUSD_USED_BY_LIB_ID",
+      "to": "LIBRARIES.LIB_ID",
+      "condition_or_caveat": "The diagram label appears to differ in spelling; the linked table reference uses LIBUSD_USED_BY_LIB_ID.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "baselines"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "2191406d1e2d54923c04f7a415d4b43af6a0de0579a359944b91b0479a353be1",
+      "from": "LIBRARY_USED_BY.LIBUSED_USED_BY_LIB_ID",
+      "to": "LIBRARIES.LIB_ID",
+      "condition_or_caveat": "Diagram spelling only; table reference instead uses LIBUSD_USED_BY_LIB_ID. Verify the target project.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "baselines"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "04999c539c9e12c0f59a4d15f49692a835ac8c297554c30e698bd3615d89b24c",
+      "from": "LINK.LN_BUG_ID",
+      "to": "BUG.BG_BUG_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bug"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "dc7027957b0a83b15d0f6d3074ae0eb13827c525df5b4bc0c40374cfc2c20f21",
+      "from": "LINK.LN_ENTITY_ID",
+      "to": "Primary key of type-selected linked table",
+      "condition_or_caveat": "LN_ENTITY_TYPE identifies the linked table; target is polymorphic.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "bug"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "7182b787fa1bd1586b33f16bd5f119d1f131eeffbfbdaeebbd37178c794d1290",
+      "from": "LINKED_TEMPLATE_ITEMS.LTI_PRODUCT_ITEM_ID",
+      "to": "Diagram-selected customization item primary key",
+      "condition_or_caveat": "Diagram field name conflicts with the documented LTI_PROJECT_ITEM_ID. The discriminator and project versus template database context require verification.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "linked-template"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "1a3bc701bfdbb7c31795b0252294d470ebabefd1bd5b365895fb8bb18685b564",
+      "from": "LINKED_TEMPLATE_ITEMS.LTI_TEMPLATE_ITEM_ID",
+      "to": "Diagram-selected customization item primary key",
+      "condition_or_caveat": "The diagram shows possible target tables but not the discriminator or template database context.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "linked-template"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "b70a38846baa95115009c475bbbaf0e2dfae052ff2a9be1e00ee337c8cd55e60",
+      "from": "LINKED_TEMPLATE_ITEMS.LTI_PROJECT_ITEM_ID",
+      "to": "REQ_TYPE.TPR_TYPE_ID",
+      "condition_or_caveat": "When LTI_CATEGORY_NAME = REQUIREMENT_TYPE; target is in the project database.",
+      "evidence": {
+        "type": "reference_page",
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "45f426d9b4c358b106c2f56496148b62099606c1df8cb624be130f09ee848334",
+      "from": "LINKED_TEMPLATE_ITEMS.LTI_PROJECT_ITEM_ID",
+      "to": "LISTS.LS_ID",
+      "condition_or_caveat": "When LTI_CATEGORY_NAME = LOOKUP_LISTS; target is in the project database; diagram differs.",
+      "evidence": {
+        "type": "reference_page",
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "7ac5b61a7efbb9fc7a1770d3832f7a5eb82f7cd9355472ea791fa81be2aa23e7",
+      "from": "LINKED_TEMPLATE_ITEMS.LTI_PROJECT_ITEM_ID",
+      "to": "SYSTEM_FIELD.SF_ID",
+      "condition_or_caveat": "When LTI_CATEGORY_NAME = FIELDS; target is in the project database.",
+      "evidence": {
+        "type": "reference_page",
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "803329b4edb4ff24062ef369b8e17c7f78b96ba68d1776cefde7f65d2e3b3142",
+      "from": "LINKED_TEMPLATE_ITEMS.LTI_PROJECT_ITEM_ID",
+      "to": "GROUPS.GR_ID",
+      "condition_or_caveat": "When LTI_CATEGORY_NAME = GROUPS; target is in the project database.",
+      "evidence": {
+        "type": "reference_page",
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "74774f70f4b9532c472467d7e4f0a480a03ee37409049e3b531296c07ff5976b",
+      "from": "LINKED_TEMPLATE_ITEMS.LTI_TEMPLATE_ITEM_ID",
+      "to": "REQ_TYPE.TPR_TYPE_ID",
+      "condition_or_caveat": "When LTI_CATEGORY_NAME = REQUIREMENT_TYPE; target is in the template database, not necessarily this project.",
+      "evidence": {
+        "type": "reference_page",
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "6b7afadaffc1081803c76320fbacbea156cd8f558d0f2feaeed6d10b51155a6f",
+      "from": "LINKED_TEMPLATE_ITEMS.LTI_TEMPLATE_ITEM_ID",
+      "to": "LISTS.LS_ID",
+      "condition_or_caveat": "When LTI_CATEGORY_NAME = LOOKUP_LISTS; target is in the template database; diagram differs.",
+      "evidence": {
+        "type": "reference_page",
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "75e7e490432488f35ffa4b9f94f0518ba60c0f74b8a1fe0bd884948e6cfdf37f",
+      "from": "LINKED_TEMPLATE_ITEMS.LTI_TEMPLATE_ITEM_ID",
+      "to": "SYSTEM_FIELD.SF_ID",
+      "condition_or_caveat": "When LTI_CATEGORY_NAME = FIELDS; target is in the template database.",
+      "evidence": {
+        "type": "reference_page",
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "dbb010b1ea8508fb1981004304d0caff858326ab60ac292e5edd26e124bbe5fb",
+      "from": "LINKED_TEMPLATE_ITEMS.LTI_TEMPLATE_ITEM_ID",
+      "to": "GROUPS.GR_ID",
+      "condition_or_caveat": "When LTI_CATEGORY_NAME = GROUPS; target is in the template database.",
+      "evidence": {
+        "type": "reference_page",
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "a3fed713b071583d41f9463ae71d7aed25a0e353c3a90a352bcc192781f052a4",
+      "from": "MAILCOND.MC_USER",
+      "to": "USERS.US_USERNAME",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "users"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "c6cb497c3cd21585edff058121a3547fdca8db464528e7b6037ed0db8910ab3e",
+      "from": "RBT_CUSTOMIZATION_ANSWERS.RBT_ANS_QUESTION_ID",
+      "to": "RBT_CUSTOMIZATION_QUESTIONS.RBT_QST_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "rbt"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "71d0cea06738f9b4702776ec7bea6f6e5e145f73619a854aafc67948d97d6f47",
+      "from": "RELEASES.REL_PARENT_ID",
+      "to": "RELEASE_FOLDERS.RF_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "releases"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "6e2b7ffca5cdb3df8b8b1c9ea6a79a46207e983ea4c6609e23d0ca99977468a4",
+      "from": "RELEASE_CYCLES.RCYC_PARENT_ID",
+      "to": "RELEASES.REL_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "releases"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "343d45b380c2ac7124bde764054bb901a338d19cecb0d126b555c8523b8688c2",
+      "from": "RELEASE_FOLDERS.RF_PARENT_ID",
+      "to": "RELEASE_FOLDERS.RF_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "releases"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "244639a5587d4b878eff1b39dcd032fdffa4c24acc9f624de092c55c0e92d840",
+      "from": "REQ.RQ_FATHER_ID",
+      "to": "REQ.RQ_REQ_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "req"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "93e3a88b38d174f69562403bbf72c4e91fde177afca9427998ab6e994ec22e41",
+      "from": "REQ.RQ_TYPE_ID",
+      "to": "REQ_TYPE.TPR_TYPE_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "req"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "0962deab889ac9f3cdcd281fb98859b4191a1abee5b2546dbc9dbcf80b1ce47d",
+      "from": "REQ_COVER.RC_ENTITY_ID",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": "When RC_ENTITY_TYPE = TEST.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "req"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "9075abfe4c8aed56652e9ccdc6a7f6da7f9a2e9aa1fbf443570bb5c2c4c20445",
+      "from": "REQ_COVER.RC_REQ_ID",
+      "to": "REQ.RQ_REQ_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "req"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "6c00f4b1d589b9db474b9cd93f5223382b7652f9dfc2c499acc2ced529da0193",
+      "from": "REQ_CYCLES.RQC_REQ_ID",
+      "to": "REQ.RQ_REQ_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "releases"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "3e19e9bee56ae3d760fbfa69c5a73f27aa19c57f47fff8a9dfb0f286c4ee4665",
+      "from": "REQ_CYCLES.RQC_CYCLE_ID",
+      "to": "RELEASE_CYCLES.RCYC_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "releases"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "0586f6e5c689ee9b00dbd6cb67e78a242014ffd3c858f3e1ff4573ca3edee48f",
+      "from": "REQ_RELEASES.RQRL_REQ_ID",
+      "to": "REQ.RQ_REQ_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "releases"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "b81dfacbd65423f64107830c4f09846af35f250cc0d369832c22c821eba762c0",
+      "from": "REQ_RELEASES.RQRL_RELEASE_ID",
+      "to": "RELEASES.REL_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "releases"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "2d6946393e78d28a3473d9ba7a3523942cdce88cf95ec2245a5ae75ac03d25e3",
+      "from": "REQ_TRACE.RT_FROM_REQ_ID",
+      "to": "REQ.RQ_REQ_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "req"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "d9c00ee1158e51f265acc2d0e02e09042c4c1eee81fa801263456126ffb45e59",
+      "from": "REQ_TRACE.RT_TO_REQ_ID",
+      "to": "REQ.RQ_REQ_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "req"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "736f1a0d9781568b8e793386078f716652fbe4e5931008d76ef6c1e2cf961dd8",
+      "from": "REQ_TYPE_FIELD.RTF_TYPE_ID",
+      "to": "REQ_TYPE.TPR_TYPE_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "req"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "0affaa3b040b8ba0b4aad29c6d9e60aa7a75ec2575f26276a8758f0858228404",
+      "from": "REQ_TYPE_HIER_RULES.RTHR_TYPE_ID",
+      "to": "REQ_TYPE.TPR_TYPE_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "req"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "d01dfdc5f3a2c418959921035a60ce0d6b3acb231203d895127c3f98518108ea",
+      "from": "REQ_TYPE_HIER_RULES.RTHR_PARENT_TYPE_ID",
+      "to": "REQ_TYPE.TPR_TYPE_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "req"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "319170918d50a051b9727eec24310d1bdf0e3d172bc581ae7129d178b2e5884a",
+      "from": "RUN.RN_TEST_CONFIG_ID",
+      "to": "TEST_CONFIGS.TSC_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test-config"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "7879c8903d57948a3643da637564771bb075a4ba4dd0de6112102859a93ab644",
+      "from": "RUN.RN_TEST_ID",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "a88c91b05ab818ed25bd0820d0ebb3b6ee4f0235e4672d17062d85d6175f74f2",
+      "from": "RUN.RN_TESTCYCL_ID",
+      "to": "TESTCYCL.TC_TESTCYCL_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "f473a1444e89139a595173e818bf792b7fb75c52d6d1a906ecc51cfdc062bc20",
+      "from": "RUN.RN_CYCLE_ID",
+      "to": "CYCLE.CY_CYCLE_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "e12d99aa9ea7489540371f713781659288d52adb17ff00f14d70f8e5ff299562",
+      "from": "RUN.RN_ASSIGN_RCYC",
+      "to": "RELEASE_CYCLES.RCYC_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "b54825a9fa2329bae75f46873708f4f8fce804ecef88bdbd21306c3af114ac2b",
+      "from": "RUN.RN_TEST_CONFIG_ID",
+      "to": "TEST_CONFIGS.TSC_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "2b036482ea41eab53d6f844831646a74413bf62621f2cb3dbfabe12c16485345",
+      "from": "RUN.RN_PINNED_BASELINE",
+      "to": "BASELINES.BL_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "56e5806b6f753e2db47d8f9572e243809e5ac264c8ba89f361bb30044f1de553",
+      "from": "RUNTIME_PARAM.RTP_TEST_ID",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "2d7d4f8e223d5db03efe1536d090fd3023d8f3383a595dc4cc7e127eb7eb702a",
+      "from": "RUN_ITERATIONS.RNI_RUN_ID",
+      "to": "RUN.RN_RUN_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "1d4e320838a06f4011bbe61ad991886d6a3a8ef0b8dfcc23f34ced4a7f846dcf",
+      "from": "STEP.ST_RUN_ID",
+      "to": "RUN.RN_RUN_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "b6805e776b45c016204ee1e28a08eb6c31c83823240f741beedfbacc230104f5",
+      "from": "STEP.ST_TEST_ID",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "4ece54b095bce963b4f8c1d3089cc6560a785c689a0ac1669e36bc75ffa695e0",
+      "from": "STEP.ST_DESSTEP_ID",
+      "to": "DESSTEPS.DS_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "8cebf39d35d212bd7302faed1ae687d7bc794336143d5afa2458f2a283f6d391",
+      "from": "STEP_PARAMS.SP_OWNER_ID",
+      "to": "TEST_CONFIGS.TSC_ID",
+      "condition_or_caveat": "When SP_ENTITY = TEST_CONFIGS and the associated test configuration has TSC_DATA_STATE = 0, as indicated by the diagram.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test-config"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "6fddb260f321fe78d3c625ecb4b879cbae8602f56f24ed2f25cc0fdf6b61baca",
+      "from": "STEP_PARAMS.SP_OWNER_ID",
+      "to": "DESSTEPS.DS_ID",
+      "condition_or_caveat": "When SP_ENTITY = DESSTEPS.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "7d78c99341e03eea2fe6d7165342a0b82ccbafbf36aa95acc6fce792ab7c46e9",
+      "from": "STEP_PARAMS.SP_OWNER_ID",
+      "to": "TESTCYCL.TC_TESTCYCL_ID",
+      "condition_or_caveat": "When SP_ENTITY = TESTCYCL.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "e3ccff7f540f9e27645c49708ed0b5e0f745b3e4319af7b7a9f7b2f3c121f553",
+      "from": "STEP_PARAMS.SP_OWNER_ID",
+      "to": "RUN.RN_RUN_ID",
+      "condition_or_caveat": "When SP_ENTITY = RUN.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "ad8ce72d40a9361b629e0ee1294790192a871b1167ebbcb8b12e977fe5f567e1",
+      "from": "STEP_PARAMS.SP_ORIGIN_TEST",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": "The reference states -1 when no design test exists.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "da02d6cdb63628562e207c8b9c2b36aabdad20c01e759e2520bc28362d44fe9d",
+      "from": "STEP_PARAMS.SP_TEST_PARAM_ID",
+      "to": "TEST_PARAMS.TP_ID",
+      "condition_or_caveat": "Also described in the linked table reference.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "e7353a18e68396307c3fd817b44e82937ad1befb732e512e84d1d3749b679243",
+      "from": "SYSTEM_FIELD.SF_ROOT_ID",
+      "to": "ALL_LISTS.AL_ITEM_ID",
+      "condition_or_caveat": "When SF_IS_VERIFY = Y; verify list semantics against the target project.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "audit"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "88ec6bd3bef60212bf4d46162b4f1b2d71ac3dd44f62105b6bbc8c77d36766cc",
+      "from": "SYSTEM_FIELD.SF_ROOT_ID",
+      "to": "ALL_LISTS.AL_ITEM_ID",
+      "condition_or_caveat": "When SF_IS_VERIFY = Y; verify list semantics against the target project.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "users"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "06dcccf3b6ac49032340528cb5df7e6d7a43f2ad7f3b76b70630d424c01e7131",
+      "from": "SYSTEM_FIELD.SF_GRANT_MODIFY",
+      "to": "GROUPS.GR_GROUP_ID",
+      "condition_or_caveat": "The source field is a group-permission bit mask, not an ordinary equality join.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "users"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "4740472c4d4fb5346ff6dcfc1003ae5f12a8c44169431a7d33da1518ac8cd3a3",
+      "from": "SYSTEM_FIELD.SF_IS_VISIBLE_IN_NEW_BUG",
+      "to": "GROUPS.GR_GROUP_ID",
+      "condition_or_caveat": "The source field is a group-permission bit mask, not an ordinary equality join.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "users"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "f1ff7ca315579f25c5421c2c30f4180ec7d74de2dd1cd43c4d87814939e9a270",
+      "from": "SYSTEM_FIELD.SF_IS_VISIBLE_FOR_GROUPS",
+      "to": "GROUPS.GR_GROUP_ID",
+      "condition_or_caveat": "The source field is a group-permission bit mask, not an ordinary equality join.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "users"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "a7cfb5751b03995213df342982a8ae435a227ac1ef129f1d1b59088cea910d45",
+      "from": "TEST.TS_SUBJECT",
+      "to": "ALL_LISTS.AL_ITEM_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "c5d50d13adafadee236f277ec1991a0942304489d7744e263acf912797390d24",
+      "from": "TEST.TS_VC_START_AUDIT_ACTION_ID",
+      "to": "AUDIT_LOG.AU_ACTION_ID",
+      "condition_or_caveat": "The reference describes this link for standard projects; in version-control projects the value is a placeholder rather than an active audit link.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "dca0628b75034d434fc5c9a749f500ef2b7c6c1c41f04b392cb2a52528890bf2",
+      "from": "TEST.TS_VC_END_AUDIT_ACTION_ID",
+      "to": "AUDIT_LOG.AU_ACTION_ID",
+      "condition_or_caveat": "The reference describes this link for standard projects; in version-control projects the value is a placeholder rather than an active audit link.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "1ec0565ee27e44cf3e96f0c3218d9490e9d31d964fe887bc5e8c8585dc3fc701",
+      "from": "TESTCYCL.TC_TEST_CONFIG_ID",
+      "to": "TEST_CONFIGS.TSC_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test-config"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "2a43fedb51cb94a74961a6ea1fe0afd44cfe026a6bd7234f30ef615d573c8e44",
+      "from": "TESTCYCL.TC_TEST_ID",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "e94f096dcad3f559116c99483d748737db192851f186f7614f4df4214e2dd9a3",
+      "from": "TESTCYCL.TC_CYCLE_ID",
+      "to": "CYCLE.CY_CYCLE_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "6abf5a52799dc6215f07bb44045fc601d78d6ffb7d92bf3f1e92166c928cc26d",
+      "from": "TESTCYCL.TC_ASSIGN_RCYC",
+      "to": "RELEASE_CYCLES.RCYC_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "testcycle-run"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "7fd4c800d1dfa0f5048f84161cdf25f69e4ebe135f5696a37f7123ca1520bf12",
+      "from": "TEST_CONFIGS.TSC_TEST_ID",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "req"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "d395389db3fcfa66780608831fcfdd909c955dc742ddfd79e862e63de6e16af3",
+      "from": "TEST_CONFIGS.TSC_TEST_ID",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "344b5ca67c225e3ab59ece8b04e39752d55650c6e3b52a128f9feeaf680c53ea",
+      "from": "TEST_PARAMS.TP_TEST_ID",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": null,
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "672789d025a55026fc5c60ea05f64b4e86e1c938661f613bd5fe1c60dfc85f2d",
+      "from": "TRAN_RULES.TR_GROUP_ID",
+      "to": "GROUPS.GR_GROUP_ID",
+      "condition_or_caveat": "The linked TRAN_RULES table reference also specifies this relationship.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "users"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "4571dd0bec8a1a56d83190b36ddcb07127bd277b7387a3d4c0f9f2642bb4db6a",
+      "from": "USERS.US_GROUP",
+      "to": "GROUPS.GR_GROUP_ID",
+      "condition_or_caveat": "US_GROUP is a bit mask and GR_GROUP_ID a single-bit value; not an ordinary equality join.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "users"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "1412a48e585ee415330034df2e6ce5f3c61d8e9f34c52abf392fed437acc6721",
+      "from": "USER_ASSETS.UAS_OWNER_ID",
+      "to": "Primary key of type-selected owner table",
+      "condition_or_caveat": "Owner type comes from UAS_OWNER_TYPE; target is polymorphic.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "assets"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    },
+    {
+      "_id": "28e3ccc31596409b038ed89c7a36047a37124c5908b0b193391090e049122bfb",
+      "from": "VER_CTRL.VC_OBJECT_REFERENCE",
+      "to": "TEST.TS_TEST_ID",
+      "condition_or_caveat": "The diagram labels VC_OBJECT_TYPE = 10; the reference says the field is not used for other entity types.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "test"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false
+    }
+  ]
+}
