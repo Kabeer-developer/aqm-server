@@ -106,6 +106,16 @@ async function main() {
     try {
       const input = validateInput(req.body);
       const retrieved = await retrieveContext(db, openai, input);
+      if (retrieved.decision === "out_of_scope") {
+        return res.json({
+          request_id: req.requestId,
+          decision: "out_of_scope",
+          sql: "",
+          explanation:
+            "I can only help generate and explain read-only SQL queries for AQM/ALM project data.",
+          requires_review: false
+        });
+      }
       if (retrieved.decision !== "selected") {
         return res.json({
           request_id: req.requestId,
