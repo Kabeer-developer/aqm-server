@@ -2,8 +2,8 @@
   "metadata": {
     "version": 1,
     "title": "AQM relationship evidence",
-    "source": "Consolidated AQM-schema-reference.json supplied earlier",
-    "policy": "Evidence only, not a list of verified foreign keys or executable equality joins. Preserve all conditions and caveats. Verify against the target project."
+    "source": "User-supplied relationship evidence reconciled with linked OpenText table references.",
+    "policy": "Reference and diagram evidence only; not verified project foreign keys. Preserve discriminator conditions and caveats."
   },
   "diagrams": {
     "alert": {
@@ -420,7 +420,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "audit"
+        "diagram": "audit",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic78.html",
+        "supporting_reference_target": "AUDIT_LOG.AU_ACTION_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -432,7 +434,9 @@
       "condition_or_caveat": "Diagram connection; semantic or constraint details need verification.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "audit"
+        "diagram": "audit",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic78.html",
+        "supporting_reference_target": "SYSTEM_FIELD.SF_USER_LABEL"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -444,7 +448,9 @@
       "condition_or_caveat": "Also described in the linked table reference.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "baselines"
+        "diagram": "baselines",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic86.html",
+        "supporting_reference_target": "LIBRARIES.LIB_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -480,7 +486,9 @@
       "condition_or_caveat": "Also described in the linked table reference.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "bpm"
+        "diagram": "bpm",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic105.html",
+        "supporting_reference_target": "BPM_MODELS.BPMM_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -492,7 +500,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "bpm"
+        "diagram": "bpm",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic113.html",
+        "supporting_reference_target": "REQ.RQ_REQ_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -504,7 +514,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "bpm"
+        "diagram": "bpm",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic113.html",
+        "supporting_reference_target": "REQ.RQ_REQ_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -528,7 +540,9 @@
       "condition_or_caveat": "Also described in the supplied existing schema.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "bpm"
+        "diagram": "bpm",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic126.html",
+        "supporting_reference_target": "BPM_MODELS.BPMM_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -540,7 +554,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "components"
+        "diagram": "components",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic132.html",
+        "supporting_reference_target": "TEST.TS_TEST_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -552,7 +568,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "components"
+        "diagram": "components",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic132.html",
+        "supporting_reference_target": "COMPONENT.CO_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -564,7 +582,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "components"
+        "diagram": "components",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic88.html",
+        "supporting_reference_target": "BP_ITERATION.BPI_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -576,7 +596,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "components"
+        "diagram": "components",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic88.html",
+        "supporting_reference_target": "BP_PARAM.BPP_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -588,7 +610,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "components"
+        "diagram": "components",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic95.html",
+        "supporting_reference_target": "FRAMEWORK_PARAM.FP_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -600,7 +624,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "components"
+        "diagram": "components",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic99.html",
+        "supporting_reference_target": "RUN.RN_RUN_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -612,7 +638,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "components"
+        "diagram": "components",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic99.html",
+        "supporting_reference_target": "STEP.ST_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -624,7 +652,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "bug"
+        "diagram": "bug",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic137.html",
+        "supporting_reference_target": "ALL_LISTS.AL_ITEM_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -636,7 +666,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "bug"
+        "diagram": "bug",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic137.html",
+        "supporting_reference_target": "RELEASES.REL_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -648,7 +680,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "bug"
+        "diagram": "bug",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic137.html",
+        "supporting_reference_target": "RELEASES.REL_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -660,7 +694,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "bug"
+        "diagram": "bug",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic137.html",
+        "supporting_reference_target": "RELEASE_CYCLES.RCYC_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -672,7 +708,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "bug"
+        "diagram": "bug",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic137.html",
+        "supporting_reference_target": "RELEASE_CYCLES.RCYC_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -684,7 +722,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "components"
+        "diagram": "components",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic161.html",
+        "supporting_reference_target": "COMPONENT_FOLDER.FC_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -696,7 +736,9 @@
       "condition_or_caveat": "The reference describes this as the test associated with a flow component.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "test"
+        "diagram": "test",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic161.html",
+        "supporting_reference_target": "TEST.TS_TEST_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -708,7 +750,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "components"
+        "diagram": "components",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic172.html",
+        "supporting_reference_target": "COMPONENT.CO_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -720,7 +764,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "components"
+        "diagram": "components",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic175.html",
+        "supporting_reference_target": "COMPONENT_STEP.CS_STEP_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -756,7 +802,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic206.html",
+        "supporting_reference_target": "CYCL_FOLD.CF_ITEM_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -768,7 +816,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic206.html",
+        "supporting_reference_target": "RELEASE_CYCLES.RCYC_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -792,7 +842,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "test"
+        "diagram": "test",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic233.html",
+        "supporting_reference_target": "TEST.TS_TEST_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -804,7 +856,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "components"
+        "diagram": "components",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic255.html",
+        "supporting_reference_target": "COMPONENT.CO_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -816,7 +870,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "components"
+        "diagram": "components",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic269.html",
+        "supporting_reference_target": "COMPONENT.CO_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -828,7 +884,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "hosts"
+        "diagram": "hosts",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic280.html",
+        "supporting_reference_target": "HOSTS.HO_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -840,7 +898,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "hosts"
+        "diagram": "hosts",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic280.html",
+        "supporting_reference_target": "HOST_GROUP.GH_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -852,7 +912,9 @@
       "condition_or_caveat": "Also described in the linked table reference.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "baselines"
+        "diagram": "baselines",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic287.html",
+        "supporting_reference_target": "BASELINES.BL_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -864,7 +926,9 @@
       "condition_or_caveat": "Also described in the linked table reference.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "baselines"
+        "diagram": "baselines",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic287.html",
+        "supporting_reference_target": "BASELINES.BL_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -888,7 +952,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "baselines"
+        "diagram": "baselines",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic295.html",
+        "supporting_reference_target": "LIBRARIES.LIB_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -900,7 +966,9 @@
       "condition_or_caveat": "The reference describes LIBPRT_LIB_ID as the library ID; the diagram connector endpoint is visually ambiguous.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "baselines"
+        "diagram": "baselines",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic300.html",
+        "supporting_reference_target": "LIBRARIES.LIB_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -912,7 +980,9 @@
       "condition_or_caveat": "Also described in the linked table reference.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "baselines"
+        "diagram": "baselines",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic304.html",
+        "supporting_reference_target": "LIBRARIES.LIB_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -924,7 +994,9 @@
       "condition_or_caveat": "Also described in the linked table reference.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "baselines"
+        "diagram": "baselines",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic304.html",
+        "supporting_reference_target": "BASELINES.BL_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -936,19 +1008,9 @@
       "condition_or_caveat": "The diagram label appears to differ in spelling; the linked table reference uses LIBUSD_USED_BY_LIB_ID.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "baselines"
-      },
-      "verification": "Confirm against the target project.",
-      "project_verified": false
-    },
-    {
-      "_id": "2191406d1e2d54923c04f7a415d4b43af6a0de0579a359944b91b0479a353be1",
-      "from": "LIBRARY_USED_BY.LIBUSED_USED_BY_LIB_ID",
-      "to": "LIBRARIES.LIB_ID",
-      "condition_or_caveat": "Diagram spelling only; table reference instead uses LIBUSD_USED_BY_LIB_ID. Verify the target project.",
-      "evidence": {
-        "type": "user_supplied_diagram_interpretation",
-        "diagram": "baselines"
+        "diagram": "baselines",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic304.html",
+        "supporting_reference_target": "LIBRARIES.LIB_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -960,7 +1022,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "bug"
+        "diagram": "bug",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic307.html",
+        "supporting_reference_target": "BUG.BG_BUG_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -973,18 +1037,6 @@
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
         "diagram": "bug"
-      },
-      "verification": "Confirm against the target project.",
-      "project_verified": false
-    },
-    {
-      "_id": "7182b787fa1bd1586b33f16bd5f119d1f131eeffbfbdaeebbd37178c794d1290",
-      "from": "LINKED_TEMPLATE_ITEMS.LTI_PRODUCT_ITEM_ID",
-      "to": "Diagram-selected customization item primary key",
-      "condition_or_caveat": "Diagram field name conflicts with the documented LTI_PROJECT_ITEM_ID. The discriminator and project versus template database context require verification.",
-      "evidence": {
-        "type": "user_supplied_diagram_interpretation",
-        "diagram": "linked-template"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1008,7 +1060,9 @@
       "condition_or_caveat": "When LTI_CATEGORY_NAME = REQUIREMENT_TYPE; target is in the project database.",
       "evidence": {
         "type": "reference_page",
-        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_target": "REQ_TYPE.TPR_TYPE_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1020,7 +1074,9 @@
       "condition_or_caveat": "When LTI_CATEGORY_NAME = LOOKUP_LISTS; target is in the project database; diagram differs.",
       "evidence": {
         "type": "reference_page",
-        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_target": "LISTS.LS_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1032,7 +1088,9 @@
       "condition_or_caveat": "When LTI_CATEGORY_NAME = FIELDS; target is in the project database.",
       "evidence": {
         "type": "reference_page",
-        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_target": "SYSTEM_FIELD.SF_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1044,7 +1102,9 @@
       "condition_or_caveat": "When LTI_CATEGORY_NAME = GROUPS; target is in the project database.",
       "evidence": {
         "type": "reference_page",
-        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_target": "GROUPS.GR_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1056,7 +1116,9 @@
       "condition_or_caveat": "When LTI_CATEGORY_NAME = REQUIREMENT_TYPE; target is in the template database, not necessarily this project.",
       "evidence": {
         "type": "reference_page",
-        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_target": "REQ_TYPE.TPR_TYPE_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1068,7 +1130,9 @@
       "condition_or_caveat": "When LTI_CATEGORY_NAME = LOOKUP_LISTS; target is in the template database; diagram differs.",
       "evidence": {
         "type": "reference_page",
-        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_target": "LISTS.LS_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1080,7 +1144,9 @@
       "condition_or_caveat": "When LTI_CATEGORY_NAME = FIELDS; target is in the template database.",
       "evidence": {
         "type": "reference_page",
-        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_target": "SYSTEM_FIELD.SF_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1092,7 +1158,9 @@
       "condition_or_caveat": "When LTI_CATEGORY_NAME = GROUPS; target is in the template database.",
       "evidence": {
         "type": "reference_page",
-        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html"
+        "url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic312.html",
+        "supporting_reference_target": "GROUPS.GR_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1104,7 +1172,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "users"
+        "diagram": "users",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic325.html",
+        "supporting_reference_target": "USERS.US_USERNAME"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1116,7 +1186,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "rbt"
+        "diagram": "rbt",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic397.html",
+        "supporting_reference_target": "RBT_CUSTOMIZATION_QUESTIONS.RBT_QST_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1128,7 +1200,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "releases"
+        "diagram": "releases",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic420.html",
+        "supporting_reference_target": "RELEASE_FOLDERS.RF_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1140,7 +1214,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "releases"
+        "diagram": "releases",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic403.html",
+        "supporting_reference_target": "RELEASES.REL_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1176,7 +1252,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "req"
+        "diagram": "req",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic436.html",
+        "supporting_reference_target": "REQ_TYPE.TPR_TYPE_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1200,7 +1278,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "req"
+        "diagram": "req",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic445.html",
+        "supporting_reference_target": "REQ.RQ_REQ_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1212,7 +1292,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "releases"
+        "diagram": "releases",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic450.html",
+        "supporting_reference_target": "REQ.RQ_REQ_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1224,7 +1306,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "releases"
+        "diagram": "releases",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic450.html",
+        "supporting_reference_target": "RELEASE_CYCLES.RCYC_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1236,7 +1320,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "releases"
+        "diagram": "releases",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic457.html",
+        "supporting_reference_target": "REQ.RQ_REQ_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1248,7 +1334,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "releases"
+        "diagram": "releases",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic457.html",
+        "supporting_reference_target": "RELEASES.REL_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1284,7 +1372,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "req"
+        "diagram": "req",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic471.html",
+        "supporting_reference_target": "REQ_TYPE.TPR_TYPE_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1296,7 +1386,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "req"
+        "diagram": "req",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic474.html",
+        "supporting_reference_target": "REQ_TYPE.TPR_TYPE_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1308,7 +1400,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "req"
+        "diagram": "req",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic474.html",
+        "supporting_reference_target": "REQ_TYPE.TPR_TYPE_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1320,7 +1414,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "test-config"
+        "diagram": "test-config",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic495.html",
+        "supporting_reference_target": "TEST_CONFIGS.TSC_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1332,7 +1428,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic495.html",
+        "supporting_reference_target": "TEST.TS_TEST_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1344,7 +1442,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic495.html",
+        "supporting_reference_target": "TESTCYCL.TC_TESTCYCL_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1356,7 +1456,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic495.html",
+        "supporting_reference_target": "CYCLE.CY_CYCLE_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1368,7 +1470,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic495.html",
+        "supporting_reference_target": "RELEASE_CYCLES.RCYC_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1380,7 +1484,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic495.html",
+        "supporting_reference_target": "TEST_CONFIGS.TSC_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1404,7 +1510,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "test"
+        "diagram": "test",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic517.html",
+        "supporting_reference_target": "TEST.TS_TEST_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1416,7 +1524,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic510.html",
+        "supporting_reference_target": "RUN.RN_RUN_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1428,7 +1538,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic536.html",
+        "supporting_reference_target": "RUN.RN_RUN_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1440,7 +1552,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic536.html",
+        "supporting_reference_target": "TEST.TS_TEST_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1452,7 +1566,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic536.html",
+        "supporting_reference_target": "DESSTEPS.DS_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1512,7 +1628,9 @@
       "condition_or_caveat": "The reference states -1 when no design test exists.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "test"
+        "diagram": "test",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic541.html",
+        "supporting_reference_target": "TEST.TS_TEST_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1524,7 +1642,9 @@
       "condition_or_caveat": "Also described in the linked table reference.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "test"
+        "diagram": "test",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic541.html",
+        "supporting_reference_target": "TEST_PARAMS.TP_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1536,7 +1656,9 @@
       "condition_or_caveat": "When SF_IS_VERIFY = Y; verify list semantics against the target project.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "audit"
+        "diagram": "audit",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic545.html",
+        "supporting_reference_target": "ALL_LISTS.AL_ITEM_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1548,7 +1670,9 @@
       "condition_or_caveat": "When SF_IS_VERIFY = Y; verify list semantics against the target project.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "users"
+        "diagram": "users",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic545.html",
+        "supporting_reference_target": "ALL_LISTS.AL_ITEM_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1560,7 +1684,9 @@
       "condition_or_caveat": "The source field is a group-permission bit mask, not an ordinary equality join.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "users"
+        "diagram": "users",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic545.html",
+        "supporting_reference_target": "GROUPS.GR_GROUP_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1572,7 +1698,9 @@
       "condition_or_caveat": "The source field is a group-permission bit mask, not an ordinary equality join.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "users"
+        "diagram": "users",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic545.html",
+        "supporting_reference_target": "GROUPS.GR_GROUP_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1584,7 +1712,9 @@
       "condition_or_caveat": "The source field is a group-permission bit mask, not an ordinary equality join.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "users"
+        "diagram": "users",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic545.html",
+        "supporting_reference_target": "GROUPS.GR_GROUP_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1596,7 +1726,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "test"
+        "diagram": "test",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic564.html",
+        "supporting_reference_target": "ALL_LISTS.AL_ITEM_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1608,7 +1740,9 @@
       "condition_or_caveat": "The reference describes this link for standard projects; in version-control projects the value is a placeholder rather than an active audit link.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "test"
+        "diagram": "test",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic564.html",
+        "supporting_reference_target": "AUDIT_LOG.AU_ACTION_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1620,7 +1754,9 @@
       "condition_or_caveat": "The reference describes this link for standard projects; in version-control projects the value is a placeholder rather than an active audit link.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "test"
+        "diagram": "test",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic564.html",
+        "supporting_reference_target": "AUDIT_LOG.AU_ACTION_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1632,7 +1768,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "test-config"
+        "diagram": "test-config",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic595.html",
+        "supporting_reference_target": "TEST_CONFIGS.TSC_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1644,7 +1782,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic595.html",
+        "supporting_reference_target": "TEST.TS_TEST_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1656,7 +1796,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic595.html",
+        "supporting_reference_target": "CYCLE.CY_CYCLE_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1668,7 +1810,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "testcycle-run"
+        "diagram": "testcycle-run",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic595.html",
+        "supporting_reference_target": "RELEASE_CYCLES.RCYC_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1704,7 +1848,9 @@
       "condition_or_caveat": null,
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "test"
+        "diagram": "test",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic590.html",
+        "supporting_reference_target": "TEST.TS_TEST_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1716,7 +1862,9 @@
       "condition_or_caveat": "The linked TRAN_RULES table reference also specifies this relationship.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "users"
+        "diagram": "users",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic613.html",
+        "supporting_reference_target": "GROUPS.GR_GROUP_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1728,7 +1876,9 @@
       "condition_or_caveat": "US_GROUP is a bit mask and GR_GROUP_ID a single-bit value; not an ordinary equality join.",
       "evidence": {
         "type": "user_supplied_diagram_interpretation",
-        "diagram": "users"
+        "diagram": "users",
+        "supporting_reference_url": "https://admhelp.microfocus.com/alm/api_refs/project_db/Content/project_db/topic623.html",
+        "supporting_reference_target": "GROUPS.GR_GROUP_ID"
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
@@ -1756,6 +1906,34 @@
       },
       "verification": "Confirm against the target project.",
       "project_verified": false
+    }
+  ],
+  "excluded_relationships": [
+    {
+      "_id": "2191406d1e2d54923c04f7a415d4b43af6a0de0579a359944b91b0479a353be1",
+      "from": "LIBRARY_USED_BY.LIBUSED_USED_BY_LIB_ID",
+      "to": "LIBRARIES.LIB_ID",
+      "condition_or_caveat": "Diagram spelling only; table reference instead uses LIBUSD_USED_BY_LIB_ID. Verify the target project.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "baselines"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false,
+      "exclusion_reason": "The current official column listing does not document LIBRARY_USED_BY.LIBUSED_USED_BY_LIB_ID; preserve for project/version review."
+    },
+    {
+      "_id": "7182b787fa1bd1586b33f16bd5f119d1f131eeffbfbdaeebbd37178c794d1290",
+      "from": "LINKED_TEMPLATE_ITEMS.LTI_PRODUCT_ITEM_ID",
+      "to": "Diagram-selected customization item primary key",
+      "condition_or_caveat": "Diagram field name conflicts with the documented LTI_PROJECT_ITEM_ID. The discriminator and project versus template database context require verification.",
+      "evidence": {
+        "type": "user_supplied_diagram_interpretation",
+        "diagram": "linked-template"
+      },
+      "verification": "Confirm against the target project.",
+      "project_verified": false,
+      "exclusion_reason": "The current official column listing does not document LINKED_TEMPLATE_ITEMS.LTI_PRODUCT_ITEM_ID; preserve for project/version review."
     }
   ]
 }
